@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كل عام وانتِ بخير زنوبة 💋❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #030712;
+      color: #f8fafc;
+      font-family: 'Cairo', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'Fira Code', monospace;
+    }
+    /* خلفية متدرجة ناعمة لليل الشتاء */
+    .night-bg {
+      background: radial-gradient(circle at 50% 35%, #0a192f 0%, #050b18 55%, #02040a 100%);
+    }
+    /* نافذة التيرمنال */
+    .terminal-card {
+      background: rgba(10, 15, 30, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(56, 189, 248, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    /* توهج الزر الذهبي */
+    .gold-btn {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 50%, #d97706 100%);
+      color: #090d16;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-btn:active {
+      transform: scale(0.96);
+    }
+    /* توهج العنوان الذهبي */
+    .gold-glow-text {
+      color: #fde047;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.55), 0 0 38px rgba(245, 158, 11, 0.3);
+    }
+    /* اسم زينب الناعم المتناغم */
+    .zainab-nameplate {
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fff7ed 0%, #fecdd3 45%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(254, 205, 211, 0.55)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    /* زر البداية */
+    .open-pulse {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.15); }
+      50% { box-shadow: 0 0 32px rgba(250, 204, 21, 0.5), inset 0 0 18px rgba(250, 204, 21, 0.25); }
+    }
+    /* انتقالات الشاشات */
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .stage-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .stage-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    /* ثلج خفيف للشاشتين الأولى والثانية */
+    .snow-dot {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh) translateX(18px); opacity: 0; }
+    }
+    /* شاشة الرسالة السفلية */
+    .bottom-message-box {
+      background: rgba(6, 11, 24, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="night-bg">
+
+  <!-- طبقة الثلج الخفيف للشاشات الأولى -->
+  <div id="bgSnow" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- المرحلة 1: شاشة التيرمنال (اضغط للفتح) -->
+  <section id="stage1" class="stage stage-visible z-20 px-5">
+    <div class="terminal-card w-full max-w-sm rounded-3xl overflow-hidden">
+      <!-- شريط التيرمنال العلوي -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/30">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+        </div>
+        <span class="font-mono-code text-[11px] text-emerald-400 flex items-center gap-1.5" dir="ltr">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          output :: zainab_greeting
+        </span>
+      </div>
+
+      <!-- المحتوى -->
+      <div class="p-8 text-center flex flex-col items-center gap-6">
+        <div class="font-mono-code text-xs text-sky-300/90 bg-sky-500/10 border border-sky-400/20 px-3 py-1.5 rounded-full" dir="ltr">
+          $ python3 christmas_tree.py
+        </div>
+        <button
+          id="openBtn"
+          type="button"
+          class="open-pulse w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-sky-500/25 via-indigo-500/25 to-amber-500/25 border border-sky-400/50 text-amber-200 font-extrabold text-xl hover:bg-sky-500/30 active:scale-95 transition cursor-pointer"
+        >
+          اضغط للفتح
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المرحلة 2: بطاقة المعايدة لزنوبة -->
+  <section id="stage2" class="stage stage-hidden z-20 px-5">
+    <div class="terminal-card w-full max-w-sm rounded-3xl overflow-hidden">
+      <!-- شريط التيرمنال العلوي -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/30">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+    <!-- اسم زينب الناعم يظهر تدريجياً داخل منتصف الشجرة -->
+    <div
+      id="zainabOverlay"
+      class="fixed inset-x-0 top-[44%] flex flex-col items-center justify-center pointer-events-none z-40 transition-opacity duration-1000"
+      style="opacity: 0;"
+    >
+      <h2 class="zainab-nameplate text-4xl sm:text-5xl leading-none select-none">زينب</h2>
+    </div>
+
+      <!-- المحتوى -->
+      <div class="p-7 text-center flex flex-col items-center gap-5">
+        <div class="text-5xl drop-shadow-[0_0_20px_rgba(34,197,94,0.45)]">🎄</div>
+
+        <h1 class="gold-glow-text text-2xl sm:text-3xl font-extrabold leading-relaxed">
+          كل عام وانتِ بخير زنوبة💋❤
+        </h1>
+
+        <div class="w-3/4 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"></div>
+
+        <p class="text-slate-100 text-base leading-8 font-medium px-1">
+          كل عام وانتِ بخير يا افضل واحلا ام زنوبة حبيبتي شكد احبج كل عام وانتِ سعيدة وعساج بخير وينعاد بخير علينا ❤💋
+        </p>
+
+        <button
+          id="showTreeBtn"
+          type="button"
+          class="gold-btn w-full py-3.5 px-6 rounded-2xl font-extrabold text-lg flex items-center justify-center gap-2 cursor-pointer mt-1"
+        >
+          <span>مشاهدة الشجرة</span>
+          <span>🎄</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المرحلة 3: شجرة الكريسماس 3D الطويلة + الفرقعات النارية + اسم زينب + الرسالة -->
+  <section id="stage3" class="stage stage-hidden z-30 night-bg overflow-hidden">
+    <!-- كانفاس الشجرة والفرقعات النارية -->
+    <canvas id="treeCanvas" class="fixed inset-0 w-full h-full block"></canvas>
+
+    <!-- شريط المعلومات العلوي البسيط -->
+    <div class="fixed top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-40">
+      <div class="font-mono-code text-[11px] text-sky-300/80 bg-black/40 border border-white/10 px-2.5 py-1 rounded-lg" dir="ltr">
+        $ python3 zainab_tree.py
+      </div>
+      <div id="timeBadge" class="font-mono-code text-[11px] text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-lg" dir="ltr">
+        t 0.00s
+      </div>
+    </div>
+
+    <!-- اسم زينب الناعم يظهر تدريجياً بوسط الشجرة -->
+    <div
+      id="zainabOverlay"
+      class="fixed inset-x-0 top-[34%] flex flex-col items-center justify-center pointer-events-none z-40 transition-opacity duration-1000"
+      style="opacity: 0;"
+    >
+      <h2 class="zainab-nameplate text-5xl sm:text-6xl leading-none select-none">زينب</h2>
+    </div>
+
+    <!-- المعايدة العراقية للوالدة أسفل الشجرة -->
+    <div class="fixed bottom-3 left-3 right-3 flex justify-center pointer-events-none z-40">
+      <div class="bottom-message-box w-full max-w-md rounded-2xl px-4 py-3 text-center">
+        <p class="text-[13px] sm:text-sm text-amber-50/95 leading-6 font-medium">
+          أمي الغالية زينب.. كل عام وانتِ بألف خير وصحة وعافية، يا نور البيت وبركته وتاج راسنا. الله يطوّل بعمرج ويحفظج النا يا رب، وعساها سنة خير وفرح وراحة بال عليج، ويديمج ذخر وسند إلنا طول العمر ❤️💋
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1) إنشاء ثلج خفيف للشاشتين الأولى والثانية
+      // ==========================================
+      const bgSnow = document.getElementById('bgSnow');
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'snow-dot';
+        const size = 2 + Math.random() * 3.5;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.animationDuration = (6 + Math.random() * 8) + 's';
+        dot.style.animationDelay = (-Math.random() * 10) + 's';
+        bgSnow.appendChild(dot);
+      }
+
+      // ==========================================
+      // 2) التحكم بالانتقال بين الشاشات
+      // ==========================================
+      const stage1 = document.getElementById('stage1');
+      const stage2 = document.getElementById('stage2');
+      const stage3 = document.getElementById('stage3');
+      const openBtn = document.getElementById('openBtn');
+      const showTreeBtn = document.getElementById('showTreeBtn');
+      const zainabOverlay = document.getElementById('zainabOverlay');
+      const timeBadge = document.getElementById('timeBadge');
+
+      openBtn.addEventListener('click', function () {
+        stage1.classList.replace('stage-visible', 'stage-hidden');
+        stage2.classList.replace('stage-hidden', 'stage-visible');
+      });
+
+      let sceneRunning = false;
+      showTreeBtn.addEventListener('click', function () {
+        stage2.classList.replace('stage-visible', 'stage-hidden');
+        stage3.classList.replace('stage-hidden', 'stage-visible');
+        bgSnow.style.display = 'none';
+        if (!sceneRunning) {
+          sceneRunning = true;
+          startTreeScene();
+        }
+      });
+
+      // ==========================================
+      // 3) محرك الشجرة 3D الطويلة + الفرقعات النارية
+      //    (مُحسّن لسرعة 60fps وخفيف على الموبايل)
+      // ==========================================
+      function startTreeScene() {
+        const canvas = document.getElementById('treeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // تثبيت DPR على 1 لضمان أقصى سلاسة على الهواتف
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        function resize() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          canvas.width = W;
+          canvas.height = H;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // إنشاء صور توهج مسبقة (بدل shadowBlur الثقيل)
+        function createGlowSprite(innerColor, outerColor, size) {
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const g = c.getContext('2d');
+          const r = size / 2;
+          const grad = g.createRadialGradient(r, r, 1, r, r, r);
+          grad.addColorStop(0, innerColor);
+          grad.addColorStop(0.35, outerColor);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, size, size);
+          return c;
+        }
+
+        const spriteGold = createGlowSprite('rgba(255,250,200,1)', 'rgba(250,204,21,0.55)', 36);
+        const spriteRed = createGlowSprite('rgba(255,220,220,1)', 'rgba(244,63,94,0.65)', 34);
+        const spriteBlue = createGlowSprite('rgba(220,245,255,1)', 'rgba(56,189,248,0.55)', 34);
+        const spriteStar = createGlowSprite('rgba(255,255,230,1)', 'rgba(250,204,21,0.55)', 120);
+
+        // بناء الشجرة الكلاسيكية الطويلة والعريضة (3 طبقات كثيفة خصوصاً من الأسفل)
+        const treePoints = [];
+        const bulbPoints = [];
+        const ornamentPoints = [];
+        const ringPoints = [];
+        const snowFlakes = [];
+
+        const maxH = 1.56; // ارتفاع الشجرة الطويل
+        const tierDefs = [
+          { yBot: 0.00, yTop: 0.64, rBot: 0.94, rTop: 0.48, count: 380 },
+          { yBot: 0.48, yTop: 1.10, rBot: 0.68, rTop: 0.32, count: 265 },
+          { yBot: 0.94, yTop: maxH, rBot: 0.44, rTop: 0.02, count: 185 }
+        ];
+        const classicChars = 'HAPPYNEWYEARZAINAB';
+        const greenPalette = ['#15803d', '#16a34a', '#22c55e', '#4ade80', '#166534'];
+
+        for (let t = 0; t < tierDefs.length; t++) {
+          const td = tierDefs[t];
+          for (let i = 0; i < td.count; i++) {
+            const p = Math.random();
+            const y = td.yBot + p * (td.yTop - td.yBot);
+            const rMax = td.rBot + p * (td.rTop - td.rBot);
+            const r = rMax * (0.62 + Math.random() * 0.38);
+            const a = Math.random() * Math.PI * 2;
+            treePoints.push({
+              x: Math.cos(a) * r,
+              y: y,
+              z: Math.sin(a) * r,
+              ch: classicChars[(i + t * 5) % classicChars.length],
+              color: greenPalette[i % greenPalette.length],
+              normY: Math.min(1, y / maxH)
+            });
+          }
+        }
+
+        // جذع الشجرة
+        for (let i = 0; i < 42; i++) {
+          const y = -0.14 + Math.random() * 0.16;
+          const a = Math.random() * Math.PI * 2;
+          const r = 0.09 + Math.random() * 0.03;
+          treePoints.push({
+            x: Math.cos(a) * r,
+            y: y,
+            z: Math.sin(a) * r,
+            ch: '#',
+            color: '#92400e',
+            normY: 0
+          });
+        }
+
+        // لمبات ذهبية حلزونية
+        const bulbCount = 125;
+        for (let i = 0; i < bulbCount; i++) {
+          const t = i / bulbCount;
+          const y = t * (maxH - 0.04) + 0.02;
+          const r = (1 - t * 0.94) * 0.94;
+          const a = t * Math.PI * 2 * 11;
+          bulbPoints.push({
+            x: Math.cos(a) * r,
+            y: y,
+            z: Math.sin(a) * r,
+            phase: Math.random() * Math.PI * 2,
+            normY: t
+          });
+        }
+
+        // كرات الزينة الحمراء والذهبية والزرقاء
+        const ornamentCount = 46;
+        for (let i = 0; i < ornamentCount; i++) {
+          const t = Math.random() * 0.90 + 0.02;
+          const y = t * (maxH - 0.06);
+          const r = (1 - t * 0.92) * (0.86 + Math.random() * 0.09);
+          const a = Math.random() * Math.PI * 2;
+          ornamentPoints.push({
+            x: Math.cos(a) * r,
+            y: y,
+            z: Math.sin(a) * r,
+            sprite: i % 3 === 0 ? spriteRed : i % 3 === 1 ? spriteGold : spriteBlue,
+            normY: t
+          });
+        }
+
+        // حلقة الإضاءة الزرقاء عند القاعدة
+        const ringCount = 60;
+        for (let i = 0; i < ringCount; i++) {
+          const a = (i / ringCount) * Math.PI * 2;
+          ringPoints.push({
+            x: Math.cos(a) * 1.06,
+            y: -0.10,
+            z: Math.sin(a) * 1.06
+          });
+        }
+
+        // ثلج خفيف متساقط بالخلفية
+        for (let i = 0; i < 42; i++) {
+          snowFlakes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 1 + Math.random() * 2,
+            vy: 28 + Math.random() * 38,
+            vx: -10 + Math.random() * 20
+          });
+        }
+
+        // نظام الفرقعات النارية (صعاديات رأس السنة)
+        const rockets = [];
+        const sparks = [];
+        const fwColors = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#c084fc', '#fdba74'];
+        let nextRocketAt = 4.2;
+
+        function launchRocket() {
+          rockets.push({
+            x: W * (0.14 + Math.random() * 0.72),
+            y: H * 0.88,
+            vy: -(H * (0.55 + Math.random() * 0.25)),
+            targetY: H * (0.14 + Math.random() * 0.26),
+            color: fwColors[Math.floor(Math.random() * fwColors.length)]
+          });
+        }
+
+        function explode(x, y, color) {
+          const count = 26;
+          for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+            const speed = 55 + Math.random() * 115;
+            sparks.push({
+              x: x,
+              y: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 1.0,
+              decay: 0.75 + Math.random() * 0.45,
+              color: color
+            });
+          }
+        }
+
+        // دالة الإسقاط ثلاثي الأبعاد
+        function project3D(x, y, z, rotY, cx, cy, scale) {
+          const cos = Math.cos(rotY);
+          const sin = Math.sin(rotY);
+          const rx = x * cos - z * sin;
+          const rz = x * sin + z * cos;
+          const fov = 3.2;
+          const depth = fov / (fov + rz);
+          return {
+            sx: cx + rx * scale * depth,
+            sy: cy - y * scale * depth,
+            depth: depth,
+            rz: rz
+          };
+        }
+
+        let startTime = performance.now();
+        let lastTime = startTime;
+        let lastBadgeUpdate = 0;
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        function animate(now) {
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          const elapsed = (now - startTime) / 1000;
+
+          // تحديث العداد كل 120ms لتخفيف الحمل
+          if (now - lastBadgeUpdate > 120) {
+            timeBadge.textContent = 't ' + elapsed.toFixed(2) + 's';
+            lastBadgeUpdate = now;
+          }
+
+          // مسح الشاشة
+          ctx.fillStyle = '#030712';
+          ctx.fillRect(0, 0, W, H);
+
+          // تدرج خفيف خلف الشجرة
+          const cx = W / 2;
+          const scale = Math.min(W * 0.44, H * 0.37);
+          const cy = H * 0.69;
+
+          const bgGrad = ctx.createRadialGradient(cx, cy - scale * 0.65, 10, cx, cy - scale * 0.65, scale * 1.45);
+          bgGrad.addColorStop(0, 'rgba(20, 83, 45, 0.20)');
+          bgGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.12)');
+          bgGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // تقدم بناء الشجرة من الأسفل إلى الأعلى خلال 4 ثوانٍ
+          const buildProgress = Math.min(1, elapsed / 4.0);
+          const rotY = elapsed * 0.55;
+
+          // إظهار اسم زينب تدريجياً مع اكتمال الشجرة
+          if (buildProgress > 0.45) {
+            const nameOpacity = Math.min(1, (buildProgress - 0.45) / 0.5);
+            zainabOverlay.style.opacity = nameOpacity.toFixed(2);
+          }
+
+          // رسم الثلج
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
+          for (let i = 0; i < snowFlakes.length; i++) {
+            const s = snowFlakes[i];
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            if (s.y > H + 5) { s.y = -5; s.x = Math.random() * W; }
+            if (s.x < -5) s.x = W + 5;
+            if (s.x > W + 5) s.x = -5;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // رسم الفرقعات النارية خلف الشجرة بعد اكتمالها
+          if (elapsed >= nextRocketAt) {
+            launchRocket();
+            nextRocketAt = elapsed + 0.85 + Math.random() * 0.85;
+          }
+
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.y += r.vy * dt;
+            ctx.fillStyle = r.color;
+            ctx.fillRect(r.x - 1.5, r.y - 4, 3, 9);
+            if (r.y <= r.targetY) {
+              explode(r.x, r.y, r.color);
+              rockets.splice(i, 1);
+            }
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            sp.vy += 90 * dt; // جاذبية خفيفة
+            sp.life -= sp.decay * dt;
+            if (sp.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = sp.life;
+            ctx.fillStyle = sp.color;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // رسم حلقة الإضاءة الزرقاء عند القاعدة
+          for (let i = 0; i < ringPoints.length; i++) {
+            const rp = project3D(ringPoints[i].x, ringPoints[i].y, ringPoints[i].z, rotY * 0.4, cx, cy, scale);
+            ctx.globalAlpha = 0.25 + (rp.depth - 0.7) * 0.75;
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(rp.sx - 1.5, rp.sy - 1.5, 3, 3);
+          }
+          ctx.globalAlpha = 1;
+
+          // رسم حروف الشجرة (ASCII)
+          const fontSize = Math.max(10, Math.round(scale * 0.068));
+          ctx.font = `700 ${fontSize}px "Fira Code", monospace`;
+          for (let i = 0; i < treePoints.length; i++) {
+            const pt = treePoints[i];
+            if (pt.normY > buildProgress) continue;
+            const p = project3D(pt.x, pt.y, pt.z, rotY, cx, cy, scale);
+            const alpha = Math.max(0.28, Math.min(1, p.depth * 0.95));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = pt.color;
+            ctx.fillText(pt.ch, p.sx, p.sy);
+          }
+          ctx.globalAlpha = 1;
+
+          // رسم اللمبات الذهبية المتلألئة
+          for (let i = 0; i < bulbPoints.length; i++) {
+            const bp = bulbPoints[i];
+            if (bp.normY > buildProgress) continue;
+            const p = project3D(bp.x, bp.y, bp.z, rotY, cx, cy, scale);
+            const twinkle = 0.65 + 0.35 * Math.sin(elapsed * 4.5 + bp.phase);
+            const sz = 16 * p.depth * twinkle;
+            ctx.globalAlpha = twinkle;
+            ctx.drawImage(spriteGold, p.sx - sz / 2, p.sy - sz / 2, sz, sz);
+          }
+          ctx.globalAlpha = 1;
+
+          // رسم كرات الزينة
+          for (let i = 0; i < ornamentPoints.length; i++) {
+            const op = ornamentPoints[i];
+            if (op.normY > buildProgress) continue;
+            const p = project3D(op.x, op.y, op.z, rotY, cx, cy, scale);
+            const sz = 20 * p.depth;
+            ctx.drawImage(op.sprite, p.sx - sz / 2, p.sy - sz / 2, sz, sz);
+          }
+
+          // رسم النجمة المضيئة في قمة الشجرة
+          if (buildProgress > 0.88) {
+            const starAlpha = Math.min(1, (buildProgress - 0.88) / 0.12);
+            const starP = project3D(0, maxH + 0.06, 0, rotY, cx, cy, scale);
+            const pulse = 1 + Math.sin(elapsed * 4.0) * 0.12;
+            const glowSz = 82 * pulse;
+            ctx.globalAlpha = starAlpha;
+            ctx.drawImage(spriteStar, starP.sx - glowSz / 2, starP.sy - glowSz / 2, glowSz, glowSz);
+            ctx.font = `900 ${Math.round(28 * pulse)}px "Cairo", sans-serif`;
+            ctx.fillStyle = '#fef08a';
+            ctx.fillText('★', starP.sx, starP.sy);
+            ctx.globalAlpha = 1;
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+</body>
+</html>
